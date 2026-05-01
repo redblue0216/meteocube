@@ -1,0 +1,2 @@
+# meteocube
+meteocube是一个基于openmeteo和meteoalarm构建的气象数据服务工具。

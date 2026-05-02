@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meteocube"
-version = "2.2.1"
+version = "2.2.2"
 description = "基于 Open-Meteo 和 MeteoAlarm 的气象数据服务"
 readme = "README.md"
-authors = [{name = "MeteoCube Team"}]
+authors = [{name = "shihua", email = "15021408795@163.com"}]
 requires-python = ">=3.10"
 classifiers = [
     "Development Status :: 5 - Production/Stable",

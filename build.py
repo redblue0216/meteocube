@@ -216,7 +216,7 @@ def main() -> None:
     args = parser.parse_args()
 
     print(f"\n{'='*60}")
-    print("  MeteoCube v2.2.1 构建脚本")
+    print("  MeteoCube v2.2.2 构建脚本")
     print(f"{'='*60}\n")
 
     start_time = time.time()

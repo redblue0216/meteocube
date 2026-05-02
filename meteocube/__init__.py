@@ -1,3 +1,3 @@
 """MeteoCube - 气象数据服务"""
 
-__version__ = "2.2.1"
+__version__ = "2.2.2"

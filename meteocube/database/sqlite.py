@@ -43,17 +43,6 @@ class SQLiteStore:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.execute("PRAGMA synchronous=NORMAL")
 
-            # 检查 request_logs 表是否有 params 列（v1→v2 迁移）
-            try:
-                conn.execute("SELECT params FROM request_logs LIMIT 1")
-            except sqlite3.OperationalError:
-                conn.execute("ALTER TABLE request_logs ADD COLUMN params TEXT")
-                conn.commit()
-                logger.info("Migrated request_logs: added params column")
-
-
-
-        with self._connection() as conn:
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS weather_cache (
                     key TEXT PRIMARY KEY,
@@ -74,6 +63,49 @@ class SQLiteStore:
                     created_at INTEGER DEFAULT (unixepoch())
                 )
             """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS alerts_cache (
+                    key TEXT PRIMARY KEY,
+                    data TEXT NOT NULL,
+                    created_at INTEGER DEFAULT (unixepoch()),
+                    ttl INTEGER DEFAULT 300
+                )
+            """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS export_tasks (
+                    task_id TEXT PRIMARY KEY,
+                    task_type TEXT NOT NULL,
+                    params TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'pending',
+                    h5_path TEXT,
+                    record_count INTEGER DEFAULT 0,
+                    error_message TEXT,
+                    created_at INTEGER DEFAULT (unixepoch()),
+                    completed_at INTEGER
+                )
+            """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS frontend_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    action TEXT NOT NULL,
+                    params TEXT,
+                    duration_ms INTEGER,
+                    status TEXT,
+                    message TEXT,
+                    user_agent TEXT,
+                    created_at INTEGER DEFAULT (unixepoch())
+                )
+            """)
+            conn.commit()
+
+        # 检查 request_logs 表是否有 params 列（v1→v2 迁移）
+        with self._connection() as conn:
+            try:
+                conn.execute("SELECT params FROM request_logs LIMIT 1")
+            except sqlite3.OperationalError:
+                conn.execute("ALTER TABLE request_logs ADD COLUMN params TEXT")
+                conn.commit()
+                logger.info("Migrated request_logs: added params column")
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS alerts_cache (
                     key TEXT PRIMARY KEY,

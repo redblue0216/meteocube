@@ -1,8 +1,8 @@
-# MeteoCube v2.2.1
+# MeteoCube v2.2.2
 
 基于 Open-Meteo 和 MeteoAlarm 的气象数据服务。支持实时天气查询、预报（含历史自动路由）、气象预警、批量查询、数据导出、日志持久化、IP 限流、熔断保护。
 
-**版本**：v2.2.1 | **Python**：3.10+ | **Node.js**：18+
+**版本**：v2.2.2 | **Python**：3.10+ | **Node.js**：18+
 
 ---
 
@@ -517,6 +517,6 @@ export METEO_CORS_ORIGINS='https://a.com,https://b.com'          # 生产
 
 ---
 
-**版本**：v2.2.1  
+**版本**：v2.2.2
 **Python**：>= 3.10  
 **Node.js**：>= 18
